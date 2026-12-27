@@ -7,6 +7,10 @@
 **Primary user:** Website owner (single administrator)  
 **Public users:** Visitors, recruiters, developers, and readers
 
+# TODO (yg blm ditentuin)
+- Package markdown editor
+- Implementation session appwrite di next js
+
 ---
 
 # 1. Product Overview
