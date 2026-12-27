@@ -61,10 +61,10 @@ The project is divided into four main development sections.
 
 ### Current Project Status
 
-- **Active section:** Section 2 — Auth System and Login Page (in progress)
-- **Completed sections:** Section 0: Project Foundation [x], Section 1: Fully Working Homepage [x]
+- **Active section:** Section 1 — Fully Working Homepage (in progress)
+- **Completed sections:** Section 0: Project Foundation [x]
 - **Overall status:** In progress ([~])
-- **Current task:** 2.1 — Appwrite Preparation
+- **Current task:** 1.10 — Blog Listing Page
 
 ---
 
@@ -287,7 +287,7 @@ Initially, articles may come from local mock data. The data source will be repla
 - [ ] Verify accessible labels and interactive controls.
 - [ ] Verify reduced-motion behavior.
 
-- ## 1.13 Section 1 Verification [Complete]
+## 1.13 Section 1 Verification
 
 - [ ] Verify every public route.
 - [ ] Verify all navigation links.
