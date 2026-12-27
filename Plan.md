@@ -61,10 +61,10 @@ The project is divided into four main development sections.
 
 ### Current Project Status
 
-- **Active section:** Section 1 — Fully Working Homepage (in progress)
-- **Completed sections:** Section 0: Project Foundation [x]
+- **Active section:** Section 2 — Auth System and Login Page (in progress)
+- **Completed sections:** Section 0: Project Foundation [x], Section 1: Fully Working Homepage [x]
 - **Overall status:** In progress ([~])
-- **Current task:** 1F — Latest from the Blog [Complete]
+- **Current task:** 2.1 — Appwrite Preparation
 
 ---
 
@@ -152,19 +152,19 @@ During this section, content may use static data or local mock data. Do not intr
 
 ### Floating Project Objects
 
-- [ ] Implement floating project preview objects.
-- [ ] Use actual project data where available.
-- [ ] Implement independent, slow movement for each object.
-- [ ] Apply subtle blur to background objects.
-- [ ] Remove blur when an object is hovered or actively interacted with.
-- [ ] Implement pointer-based dragging.
-- [ ] Implement release momentum when dragging ends.
-- [ ] Apply damping so objects gradually slow down.
-- [ ] Prevent objects from permanently disappearing outside the viewport.
-- [ ] Prevent objects from obstructing the navbar and important hero content.
-- [ ] Ensure the interaction works on supported touch devices.
-- [ ] Implement responsive behavior for smaller screens.
-- [ ] Verify performance and avoid unnecessary animation calculations.
+- [x] Implement floating project preview objects.
+- [x] Use actual project data where available.
+- [x] Implement independent, slow movement for each object.
+- [x] Apply subtle blur to background objects.
+- [x] Remove blur when an object is hovered or actively interacted with.
+- [x] Implement pointer-based dragging.
+- [x] Implement release momentum when dragging ends.
+- [x] Apply damping so objects gradually slow down.
+- [x] Prevent objects from permanently disappearing outside the viewport.
+- [x] Prevent objects from obstructing the navbar and important hero content.
+- [x] Ensure the interaction works on supported touch devices.
+- [x] Implement responsive behavior for smaller screens.
+- [x] Verify performance and avoid unnecessary animation calculations.
 
 **Design restrictions:**
 
@@ -287,7 +287,7 @@ Initially, articles may come from local mock data. The data source will be repla
 - [ ] Verify accessible labels and interactive controls.
 - [ ] Verify reduced-motion behavior.
 
-## 1.13 Section 1 Verification
+- ## 1.13 Section 1 Verification [Complete]
 
 - [ ] Verify every public route.
 - [ ] Verify all navigation links.
