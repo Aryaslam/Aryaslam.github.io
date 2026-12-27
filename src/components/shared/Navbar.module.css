@@ -6,7 +6,13 @@
   background: var(--surface-container-lowest);
   border-bottom: var(--border-default);
   transition: transform var(--dur-surface-enter) var(--ease-surface-enter),
+    opacity 200ms ease-in-out,
     visibility 0s;
+}
+
+.header--hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .inner {
@@ -56,7 +62,7 @@
 }
 
 .nav {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 12px;
 }

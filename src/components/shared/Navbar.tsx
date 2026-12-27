@@ -10,15 +10,16 @@ export interface NavItem {
   match?: string;
 }
 
-export interface NavItemProps {
+export interface NavbarProps {
   items: NavItem[];
+  collapsed?: boolean;
 }
 
-export default function Navbar({ items }: NavItemProps) {
+export default function Navbar({ items, collapsed = false }: NavbarProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className={styles.header}>
+    <header className={`header ${collapsed ? styles.header__hidden : ""}`}>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>
           <span className={styles.brandMark}>A</span>
