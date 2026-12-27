@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useEffect, useRef } from "react";
 import Hero from "@/components/public/Hero";
 import About from "@/components/public/About";
@@ -16,24 +17,26 @@ export default function Home() {
     { label: "Contact", href: "/#contact", match: "/#contact" },
   ];
 
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const heroWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => {
-      const el = heroWrapRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      setCollapsed(rect.top < window.innerHeight);
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setCollapsed(entry.isIntersecting);
+      },
+      {
+        root: null,
+        rootMargin: "-64px 0px 0px 0px",
+        threshold: 0,
+      }
+    );
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    if (heroWrapRef.current) {
+      observer.observe(heroWrapRef.current);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   return (

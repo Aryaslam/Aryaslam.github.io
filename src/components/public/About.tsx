@@ -8,9 +8,10 @@ interface AboutProps {
 }
 
 const About: React.FC<AboutProps> = ({
-  title = "About Me",
+  title = "",
   intro = "Halo!, I'm Arya.",
-  bio = "Editable biography placeholder: I enjoy exploring developer tooling, typography-driven web design, and lightweight system architecture. This section is managed directly from the private CMS so background notes and current activities stay up to date.",
+  //bio = "Editable biography placeholder: I enjoy exploring developer tooling, typography-driven web design, and lightweight system architecture. This section is managed directly from the private CMS so background notes and current activities stay up to date.",
+  bio = "An Indonesian highschool student currently ",
   portraitSrc = "https://lh3.googleusercontent.com/aida/ALJJyrAXxTAqM44Ga6pZXyz3Ky5Siv8vCMjYOuk6ollh2ODGZQZJlayT9aKYh073z3U5SPccZmhw0dyBiI-hLhOLTlDy8MUo9qG2xJzCWXSpVlNWydVG5jicZWV6Gt1r8PM7pnSUivdN5pXufKum3VeFGQi0t2dxc3J55uyN2EamcpOZZnVdlhvw1SNPvCH_MnTH97rfXHq-d36ILgNuOCG0ubrdfEINWO2miyI02UqEzbdTDwM3eMnXRlrVOg",
 }) => {
   return (
