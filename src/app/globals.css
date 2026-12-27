@@ -1,0 +1,10 @@
+@import "../../styles/tokens.css";
+@import "../../styles/reset.css";
+@import "../../styles/typography.css";
+
+body {
+  font-family: var(--font-body);
+  color: var(--on-background);
+  background: var(--background);
+}
+

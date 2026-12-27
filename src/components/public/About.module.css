@@ -1,0 +1,131 @@
+.section {
+  padding-inline: var(--page-margin);
+  padding-block: 48px 64px;
+  background: var(--surface-container-low);
+  border-top: var(--border-default);
+}
+
+.container {
+  max-width: 1152px;
+  margin-inline: auto;
+}
+
+.heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 42px;
+  color: var(--on-surface);
+  margin-bottom: 32px;
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+}
+
+.portraitCard {
+  background: var(--surface-container-lowest);
+  border: var(--border-default);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  padding: 0;
+  height: 100%;
+}
+
+.portraitImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 24px;
+}
+
+.textTop {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intro {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--on-surface);
+}
+
+.bio {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--on-surface-variant);
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .experienceGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+.experienceCard {
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-default);
+  padding: 16px;
+  border: var(--border-default);
+}
+
+.experiencePeriod {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.experienceTitle {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--on-surface);
+  margin: 0 0 4px 0;
+}
+
+.experienceDescription {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portraitCard,
+  .experienceCard {
+    transition: none !important;
+  }
+}

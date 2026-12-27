@@ -1,0 +1,76 @@
+/* Typography */
+:root {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-display-weight: 800;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-headline-weight: 600;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-title-weight: 600;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-body-weight: 400;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-label-weight: 500;
+  --font-mono: "Red Hat Mono", monospace;
+  --font-mono-weight: 400;
+
+  --size-display-lg: 44px;
+  --lh-display-lg: 50px;
+  --ls-display-lg: -0.02em;
+
+  --size-headline-lg: 34px;
+  --lh-headline-lg: 42px;
+  --ls-headline-lg: -0.015em;
+
+  --size-headline-md: 24px;
+  --lh-headline-md: 32px;
+  --ls-headline-md: -0.01em;
+
+  --size-headline-sm: 18px;
+  --lh-headline-sm: 26px;
+  --ls-headline-sm: -0.005em;
+
+  --size-title-md: 16px;
+  --lh-title-md: 24px;
+  --ls-title-md: 0;
+
+  --size-body-lg: 17px;
+  --lh-body-lg: 28px;
+  --ls-body-lg: 0;
+
+  --size-body-md: 15px;
+  --lh-body-md: 24px;
+  --ls-body-md: 0;
+
+  --size-body-sm: 13px;
+  --lh-body-sm: 20px;
+  --ls-body-sm: 0;
+
+  --size-label-lg: 14px;
+  --lh-label-lg: 20px;
+  --ls-label-lg: 0;
+
+  --size-label-md: 12px;
+  --lh-label-md: 16px;
+  --ls-label-md: 0;
+
+  --size-mono-md: 14px;
+  --lh-mono-md: 22px;
+  --ls-mono-md: 0;
+
+  --size-mono-sm: 12px;
+  --lh-mono-sm: 18px;
+  --ls-mono-sm: 0;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: var(--lh-body-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; padding: 0; margin: 0; }
+a { color: inherit; text-decoration: none; }

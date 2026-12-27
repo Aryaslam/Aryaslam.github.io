@@ -1,0 +1,111 @@
+.section {
+  padding-inline: var(--page-margin);
+  padding-block: 48px 64px;
+  border-top: var(--border-default);
+  background: var(--primary-tint);
+}
+
+.container {
+  max-width: 1152px;
+  margin-inline: auto;
+}
+
+.card {
+  padding: 40px;
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-md);
+  border: var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 512px;
+}
+
+.heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 42px;
+  color: var(--on-surface);
+  margin: 0 0 8px 0;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 32px;
+}
+
+@media (min-width: 640px) {
+  .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.emailButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--radius-default);
+  font-family: var(--font-label);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-state-change) var(--ease-state-change);
+}
+
+.emailButton:hover {
+  background: var(--primary-container);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--surface-container-low);
+  border-radius: var(--radius-default);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-surface);
+  text-decoration: none;
+  transition: background-color var(--dur-state-change) var(--ease-state-change);
+}
+
+.socialLink:hover {
+  background: var(--secondary-container);
+}

@@ -1,0 +1,163 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--surface);
+  border-bottom: var(--border-default);
+}
+
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--on-surface);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter-md);
+}
+
+.scatterCard {
+  position: absolute;
+  width: 14rem;
+  z-index: 10;
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-default);
+  padding: 0.625rem;
+  display: block;
+  cursor: grab;
+  transition: filter 180ms ease-out, box-shadow 180ms ease-out;
+  will-change: transform;
+  text-decoration: none;
+  filter: blur(2px);
+}
+
+.scatterCard:hover,
+.scatterCard:focus-visible {
+  filter: blur(0);
+}
+
+.cardFrame {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: var(--border-default);
+  background: var(--surface-container-low);
+  display: block;
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+}
+
+.cardLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0.5rem 0.25rem 0;
+}
+
+.cardTitle {
+  font-family: var(--font-headline);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardDot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--tertiary);
+  border: var(--border-default);
+  flex-shrink: 0;
+}
+
+.intro {
+  position: relative;
+  z-index: 20;
+  margin: auto;
+  text-align: center;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--on-surface);
+}
+
+.aryaWrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 3.8em;
+  height: 1.15em;
+}
+
+.aryaWord {
+  color: var(--primary);
+  transition: opacity 200ms ease-out;
+  font-weight: 800;
+  display: inline-block;
+}
+
+.knowMe {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 20px;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+  color: var(--on-surface);
+  margin-top: 1.5rem;
+  transition: color var(--dur-state-change) var(--ease-state-change);
+}
+
+.knowMe:hover {
+  color: var(--primary);
+}
+
+.isDragging {
+  cursor: grabbing;
+  z-index: 30;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scatterCard,
+  .knowMe,
+  .aryaWord {
+    transition: none !important;
+  }
+}

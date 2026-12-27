@@ -61,9 +61,10 @@ The project is divided into four main development sections.
 
 ### Current Project Status
 
-- **Active section:** Section 1 — Fully Working Homepage
-- **Completed sections:** None
-- **Overall status:** Not started
+- **Active section:** Section 1 — Fully Working Homepage (in progress)
+- **Completed sections:** Section 0: Project Foundation [x]
+- **Overall status:** In progress ([~])
+- **Current task:** 1F — Latest from the Blog [Complete]
 
 ---
 
@@ -73,12 +74,12 @@ Prepare the development environment and project structure before implementing th
 
 ### 0.1 Documentation Review
 
-- [ ] Read `PRD.md` and understand all confirmed requirements.
-- [ ] Read `Architecture.md` and understand the proposed architecture.
-- [ ] Read `AGENTS.md` and follow all coding and design restrictions.
-- [ ] Read this `Plan.md` and identify the active phase.
-- [ ] Identify any conflicts or unresolved decisions between the documents.
-- [ ] Ask for clarification when a decision materially affects implementation.
+- [x] Read `PRD.md` and understand all confirmed requirements.
+- [x] Read `Architecture.md` and understand the proposed architecture.
+- [x] Read `AGENTS.md` and follow all coding and design restrictions.
+- [x] Read this `Plan.md` and identify the active phase.
+- [x] Identify any conflicts or unresolved decisions between the documents.
+- [x] Ask for clarification when a decision materially affects implementation.
 
 ### 0.2 Reference and Existing Code Inspection
 
@@ -122,32 +123,32 @@ During this section, content may use static data or local mock data. Do not intr
 
 ## 1.1 Application Foundation
 
-- [ ] Establish the root layout.
-- [ ] Configure global styles and CSS variables.
-- [ ] Implement the shared typography system.
-- [ ] Implement the approved color palette.
-- [ ] Establish responsive breakpoints.
-- [ ] Implement shared public layout components.
-- [ ] Establish consistent page metadata and document titles.
+- [x] Establish the root layout.
+- [x] Configure global styles and CSS variables.
+- [x] Implement the shared typography system.
+- [x] Implement the approved color palette.
+- [x] Establish responsive breakpoints.
+- [x] Implement shared public layout components.
+- [x] Establish consistent page metadata and document titles.
 
 ## 1.2 Public Navigation
 
-- [ ] Implement the public navbar.
-- [ ] Add navigation links: Home, Blogs, and Contact.
-- [ ] Implement responsive navigation behavior.
-- [ ] Implement active navigation states where appropriate.
-- [ ] Verify navigation between public pages.
+- [x] Implement the public navbar.
+- [x] Add navigation links: Home, Blogs, and Contact.
+- [x] Implement responsive navigation behavior.
+- [x] Implement active navigation states where appropriate.
+- [x] Verify navigation between public pages.
 
 ## 1.3 Homepage — Hero
 
-- [ ] Implement the hero section.
-- [ ] Implement the primary introduction typography.
-- [ ] Ensure the main "Arya" text has no surrounding container.
-- [ ] Implement the periodic typeface transition for "Arya".
-- [ ] Support smooth transitions without layout shifts.
-- [ ] Respect `prefers-reduced-motion`.
-- [ ] Implement the secondary "Get to know me" link.
-- [ ] Link the secondary text to the About section.
+- [x] Implement the hero section.
+- [x] Implement the primary introduction typography.
+- [x] Ensure the main "Arya" text has no surrounding container.
+- [x] Implement the periodic typeface transition for "Arya".
+- [x] Support smooth transitions without layout shifts.
+- [x] Respect `prefers-reduced-motion`.
+- [x] Implement the secondary "Get to know me" link.
+- [x] Link the secondary text to the About section.
 
 ### Floating Project Objects
 
@@ -174,12 +175,12 @@ During this section, content may use static data or local mock data. Do not intr
 
 ## 1.4 Homepage — About Me
 
-- [ ] Implement the About Me section.
-- [ ] Add the introduction and personal description.
-- [ ] Add relevant background or experience information where available.
-- [ ] Maintain the established visual identity.
-- [ ] Verify the section's responsive layout.
-- [ ] Ensure the navbar's About-related navigation works if applicable.
+- [x] Implement the About Me section.
+- [x] Add the introduction and personal description.
+- [x] Add relevant background or experience information where available.
+- [x] Maintain the established visual identity.
+- [x] Verify the section's responsive layout.
+- [x] Ensure the navbar's About-related navigation works if applicable.
 
 Do not invent personal information. Use placeholders or request content when necessary.
 
@@ -200,12 +201,12 @@ Do not add a carousel. Follow the approved project presentation design.
 
 ## 1.6 Homepage — Tech Stack
 
-- [ ] Implement the Tech Stack section.
-- [ ] Add the Programming Languages category.
-- [ ] Add the Frameworks category.
-- [ ] Add the Tools category.
-- [ ] Display items using straightforward vertical lists.
-- [ ] Keep the section visually simple and readable.
+- [x] Implement the Tech Stack section.
+- [x] Add the Programming Languages category.
+- [x] Add the Frameworks category.
+- [x] Add the Tools category.
+- [x] Display items using straightforward vertical lists.
+- [x] Keep the section visually simple and readable.
 
 **Design restrictions:**
 
