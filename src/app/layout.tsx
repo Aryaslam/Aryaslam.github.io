@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Instrument_Sans, Red_Hat_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-headline",
-  display: "swap",
-});
-
-const redHatMono = Red_Hat_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const poppins = localFont({
+  src: [
+    { path: "../../poppins/Poppins-Thin.ttf", weight: "100", style: "normal" },
+    { path: "../../poppins/Poppins-ExtraLight.ttf", weight: "200", style: "normal" },
+    { path: "../../poppins/Poppins-Light.ttf", weight: "300", style: "normal" },
+    { path: "../../poppins/Poppins-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../../poppins/Poppins-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../../poppins/Poppins-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../../poppins/Poppins-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../../poppins/Poppins-ExtraBold.ttf", weight: "800", style: "normal" },
+    { path: "../../poppins/Poppins-Black.ttf", weight: "900", style: "normal" },
+    { path: "../../poppins/Poppins-Italic.ttf", weight: "400", style: "italic" },
+    { path: "../../poppins/Poppins-BoldItalic.ttf", weight: "700", style: "italic" },
+  ],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -31,10 +29,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${plusJakartaSans.variable} ${instrumentSans.variable} ${redHatMono.variable}`}>
-        {children}
-      </body>
+    <html lang="en" className={poppins.variable}>
+      <body>{children}</body>
     </html>
   );
 }

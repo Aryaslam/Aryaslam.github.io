@@ -3,23 +3,24 @@
   inset-inline: 0;
   top: 0;
   z-index: 40;
-  background: var(--surface-container-lowest);
-  border-bottom: var(--border-default);
-  transition: transform var(--dur-surface-enter) var(--ease-surface-enter),
-    opacity 200ms ease-in-out,
-    visibility 0s;
+  background: var(--color-paper);
+  border-bottom: var(--border-rule);
+  transition:
+    opacity var(--dur-surface) var(--ease-editorial),
+    transform var(--dur-surface) var(--ease-editorial);
 }
 
-.header--hidden {
+.headerHidden {
   opacity: 0;
+  transform: translateY(-100%);
   pointer-events: none;
 }
 
 .inner {
-  max-width: 1152px;
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--gutter-md);
-  height: 64px;
+  padding-inline: var(--page-margin);
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,140 +28,130 @@
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--on-surface);
-  border-radius: var(--radius-sm);
-  transition: color var(--dur-state-change) var(--ease-state-change);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-burgundy);
+  transition: opacity var(--dur-state) var(--ease-editorial);
 }
 
 .brand:hover {
-  color: var(--primary);
-}
-
-.brandMark {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-default);
-  background: var(--primary);
-  color: var(--on-primary);
-  border: var(--border-default);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.brandName {
-  font-family: var(--font-headline);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
+  opacity: 0.72;
 }
 
 .nav {
-  display: flex;
+  display: none;
   align-items: center;
-  gap: 12px;
+  gap: var(--gutter-xl);
 }
 
 .link {
+  position: relative;
   font-family: var(--font-label);
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 20px;
-  padding: 6px 12px;
-  border-radius: var(--radius-default);
-  color: var(--on-surface-variant);
-  transition: color var(--dur-state-change) var(--ease-state-change),
-    background-color var(--dur-state-change) var(--ease-state-change);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-block: 6px;
+  transition: color var(--dur-state) var(--ease-editorial);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-burgundy);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-state) var(--ease-editorial);
 }
 
 .link:hover {
-  color: var(--on-surface);
-  background: var(--surface-container-low);
+  color: var(--color-burgundy);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
 }
 
 .linkActive {
-  background: var(--secondary-container);
-  color: var(--on-surface);
-  border: var(--border-default);
-  font-weight: 600;
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+.linkActive::after {
+  transform: scaleX(1);
 }
 
 .menuButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  padding-inline: 12px;
-  border-radius: var(--radius-default);
-  background: var(--surface-container-lowest);
-  border: var(--border-default);
-  box-shadow: var(--shadow-btn-sm);
-  font-family: var(--font-label);
+  height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-none);
+  background: var(--color-paper);
+  color: var(--color-burgundy);
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--on-surface);
-  transition: transform var(--dur-state-change) var(--ease-state-change),
-    box-shadow var(--dur-state-change) var(--ease-state-change),
-    background-color var(--dur-state-change) var(--ease-state-change);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-state) var(--ease-editorial),
+    color var(--dur-state) var(--ease-editorial);
 }
 
 .menuButton:hover {
-  background: var(--secondary-container);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--deep-teal);
-}
-
-.menuButton:active {
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 var(--deep-teal);
+  background: var(--color-burgundy);
+  color: var(--color-on-burgundy);
 }
 
 .mobileMenu {
-  border-top: var(--border-default);
-  background: var(--surface-container-lowest);
-  padding: var(--gutter-md);
+  border-top: var(--border-rule);
+  background: var(--color-paper);
 }
 
 .mobileMenuOpen {
   display: block;
 }
 
-.mobileMenuHidden {
-  display: none;
-}
-
 .mobileNav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  padding-inline: var(--page-margin);
 }
 
 .mobileLink {
-  padding: 8px 12px;
-  border-radius: var(--radius-default);
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
-  font-size: 14px;
-  line-height: 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: var(--color-ink);
+  padding-block: 16px;
+  border-bottom: var(--border-rule);
+  transition: color var(--dur-state) var(--ease-editorial);
 }
 
-.mobileLink:hover {
-  background: var(--surface-container-low);
-  color: var(--on-surface);
+.mobileLink:last-child {
+  border-bottom: 0;
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  color: var(--color-burgundy);
 }
 
 @media (min-width: 768px) {
-  .inner {
-    padding-inline: var(--page-margin);
-  }
-
   .nav {
     display: flex;
   }
@@ -178,7 +169,9 @@
   .header,
   .brand,
   .link,
-  .menuButton {
+  .link::after,
+  .menuButton,
+  .mobileLink {
     transition: none !important;
   }
 }

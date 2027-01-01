@@ -61,10 +61,10 @@ The project is divided into four main development sections.
 
 ### Current Project Status
 
-- **Active section:** Section 1 — Fully Working Homepage [Complete]
+- **Active section:** Section 1 — Fully Working Homepage [~]
 - **Completed sections:** Section 0: Project Foundation [x]
 - **Overall status:** In progress ([~])
-- **Current task:** 1.13 — Section 1 Verification [Complete]
+- **Current task:** Tech Stack restyle on `feat/homepage-redesign`; remaining Section 1 tasks: 1.5, 1.7, 1.8, 1.12, 1.13
 
 ---
 
@@ -778,8 +778,8 @@ Coding agents must maintain this section as development progresses.
 
 | Section | Status |
 |---|---|
-| 0. Project Foundation | [ ] Not started |
-| 1. Fully Working Homepage | [ ] Not started |
+| 0. Project Foundation | [x] Completed |
+| 1. Fully Working Homepage | [~] In progress |
 | 2. Auth System and Login Page | [ ] Not started |
 | 3. CMS System | [ ] Not started |
 | 4. CMS for Homepage System | [ ] Not started |

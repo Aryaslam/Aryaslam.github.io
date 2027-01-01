@@ -1,20 +1,21 @@
 .footer {
-  border-top: var(--border-default);
-  background: var(--surface-container-lowest);
+  background: var(--color-burgundy);
+  color: var(--color-on-burgundy);
   padding-inline: var(--page-margin);
 }
 
 .inner {
-  max-width: 1152px;
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-block: var(--gutter-lg);
+  border-top: 1px solid var(--color-on-burgundy-rule);
+  padding-block: 28px 36px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--gutter-md);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .inner {
     flex-direction: row;
     align-items: center;
@@ -24,60 +25,58 @@
 
 .identity {
   display: flex;
-  align-items: center;
-  gap: var(--gutter-sm);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--gutter-md);
 }
 
-.name {
-  font-family: var(--font-headline);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--on-surface);
-}
-
-.sep {
-  color: var(--outline-variant);
+.brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+  color: var(--color-on-burgundy);
 }
 
 .copyright {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.03em;
+  color: var(--color-on-burgundy-muted);
 }
 
 .nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--gutter-md);
+  gap: var(--gutter-lg);
 }
 
-.navLink {
+.navLink,
+.email {
   font-family: var(--font-label);
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-on-burgundy-muted);
   text-decoration: none;
-  transition: color var(--dur-state-change) var(--ease-state-change);
-}
-
-.navLink:hover {
-  color: var(--on-surface);
-  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--dur-state) var(--ease-editorial);
 }
 
 .email {
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--primary);
-  text-decoration: none;
+  font-size: 0.8125rem;
+  color: var(--color-on-burgundy);
 }
 
+.navLink:hover,
 .email:hover {
+  color: var(--color-on-burgundy);
   text-decoration: underline;
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-on-burgundy);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,13 +10,13 @@ import ContactSection from "@/components/public/ContactSection";
 import Footer from "@/components/shared/Footer";
 import Navbar from "@/components/shared/Navbar";
 
-export default function Home() {
-  const navItems = [
-    { label: "Home", href: "/", match: "/" },
-    { label: "Blogs", href: "/blogs", match: "/blogs" },
-    { label: "Contact", href: "/#contact", match: "/#contact" },
-  ];
+const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Contact", href: "/#contact" },
+];
 
+export default function Home() {
   const [collapsed, setCollapsed] = useState(true);
   const heroWrapRef = useRef<HTMLDivElement>(null);
 
@@ -27,7 +27,7 @@ export default function Home() {
       },
       {
         root: null,
-        rootMargin: "-64px 0px 0px 0px",
+        rootMargin: "-60px 0px 0px 0px",
         threshold: 0,
       }
     );
@@ -40,16 +40,18 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="public-homepage">
-      <Navbar items={navItems} collapsed={collapsed} />
-      <div ref={heroWrapRef}>
-        <Hero />
-      </div>
-      <About />
-      <ProjectsSection />
-      <TechStackSection />
-      <LatestBlogSection />
-      <ContactSection />
+    <div id="top" className="public-homepage">
+      <Navbar items={NAV_ITEMS} collapsed={collapsed} />
+      <main>
+        <div ref={heroWrapRef}>
+          <Hero />
+        </div>
+        <About />
+        <ProjectsSection />
+        <TechStackSection />
+        <LatestBlogSection />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   );

@@ -1,76 +1,65 @@
-/* Typography */
+/* Typography System — Poppins Unified Family */
 :root {
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-display-weight: 800;
-  --font-headline: "Plus Jakarta Sans", sans-serif;
-  --font-headline-weight: 600;
-  --font-title: "Instrument Sans", sans-serif;
-  --font-title-weight: 600;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-body-weight: 400;
-  --font-label: "Instrument Sans", sans-serif;
-  --font-label-weight: 500;
-  --font-mono: "Red Hat Mono", monospace;
-  --font-mono-weight: 400;
+  --font-display: var(--font-poppins), "Poppins", sans-serif;
+  --font-headline: var(--font-poppins), "Poppins", sans-serif;
+  --font-title: var(--font-poppins), "Poppins", sans-serif;
+  --font-body: var(--font-poppins), "Poppins", sans-serif;
+  --font-label: var(--font-poppins), "Poppins", sans-serif;
+  --font-mono: var(--font-poppins), "Poppins", sans-serif;
+  --font-serif-cycle: var(--font-poppins), "Poppins", sans-serif;
 
-  --size-display-lg: 44px;
-  --lh-display-lg: 50px;
-  --ls-display-lg: -0.02em;
+  /* Modular Type Scale */
+  --text-hero: clamp(3.15rem, 8vw, 6.5rem);
+  --lh-hero: 0.94;
+  --ls-hero: -0.04em;
 
-  --size-headline-lg: 34px;
-  --lh-headline-lg: 42px;
-  --ls-headline-lg: -0.015em;
+  --text-anchor: clamp(2.5rem, 5.2vw, 4.5rem);
+  --lh-anchor: 0.92;
+  --ls-anchor: -0.035em;
 
-  --size-headline-md: 24px;
-  --lh-headline-md: 32px;
-  --ls-headline-md: -0.01em;
+  --text-article-title: clamp(2.25rem, 4.5vw, 3.5rem);
+  --lh-article-title: 1.02;
+  --ls-article-title: -0.03em;
 
-  --size-headline-sm: 18px;
-  --lh-headline-sm: 26px;
-  --ls-headline-sm: -0.005em;
+  --text-subhead: clamp(1.35rem, 2.2vw, 1.85rem);
+  --lh-subhead: 1.2;
+  --ls-subhead: -0.015em;
 
-  --size-title-md: 16px;
-  --lh-title-md: 24px;
-  --ls-title-md: 0;
+  --text-col-head: 0.875rem;
+  --lh-col-head: 1.2;
+  --ls-col-head: 0.06em;
 
-  --size-body-lg: 17px;
-  --lh-body-lg: 28px;
-  --ls-body-lg: 0;
+  --text-list-lg: clamp(1.05rem, 1.3vw, 1.25rem);
+  --lh-list-lg: 1.42;
 
-  --size-body-md: 15px;
-  --lh-body-md: 24px;
-  --ls-body-md: 0;
+  --text-prose: clamp(1rem, 1.1vw, 1.0625rem);
+  --lh-prose: 1.68;
 
-  --size-body-sm: 13px;
-  --lh-body-sm: 20px;
-  --ls-body-sm: 0;
+  --text-body: 0.9375rem;
+  --lh-body: 1.55;
 
-  --size-label-lg: 14px;
-  --lh-label-lg: 20px;
-  --ls-label-lg: 0;
-
-  --size-label-md: 12px;
-  --lh-label-md: 16px;
-  --ls-label-md: 0;
-
-  --size-mono-md: 14px;
-  --lh-mono-md: 22px;
-  --ls-mono-md: 0;
-
-  --size-mono-sm: 12px;
-  --lh-mono-sm: 18px;
-  --ls-mono-sm: 0;
+  --text-meta: 0.75rem;
+  --lh-meta: 1.35;
+  --ls-meta: 0.05em;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--on-background);
   font-family: var(--font-body);
-  line-height: var(--lh-body-lg);
-  display: flex;
-  flex-direction: column;
+  font-size: 16px;
+  line-height: 1.55;
   min-height: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
-* { box-sizing: border-box; padding: 0; margin: 0; }
-a { color: inherit; text-decoration: none; }

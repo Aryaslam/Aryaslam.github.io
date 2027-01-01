@@ -3,154 +3,236 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background: var(--surface);
-  border-bottom: var(--border-default);
+  background-color: var(--color-paper);
+  display: flex;
+  flex-direction: column;
 }
 
+/* Signature deep burgundy top edge bar echoing the reference poster */
+.topBand {
+  position: relative;
+  z-index: 30;
+  height: 16px;
+  width: 100%;
+  background-color: var(--color-burgundy);
+  flex-shrink: 0;
+}
+
+/* Fixed dot parallax background — preserved visual identity element */
 .dotGrid {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.25;
-  background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: var(--on-surface);
+  opacity: 0.36;
+  background-image: radial-gradient(circle, var(--color-burgundy) 1.15px, transparent 1.15px);
+  background-size: 55px 55px;
+  background-attachment: fixed;
+  z-index: 0;
 }
 
 .stage {
   position: relative;
+  flex: 1;
   width: 100%;
-  max-width: 1152px;
+  max-width: 1400px;
   margin-inline: auto;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100svh - 16px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--gutter-md);
-}
-
-.scatterCard {
-  position: absolute;
-  width: 14rem;
-  z-index: 10;
-  background: var(--surface-container-lowest);
-  border-radius: var(--radius-default);
-  padding: 0.625rem;
-  display: block;
-  cursor: grab;
-  transition: filter 180ms ease-out, box-shadow 180ms ease-out;
-  will-change: transform;
-  text-decoration: none;
-  filter: blur(2px);
-}
-
-.scatterCard:hover,
-.scatterCard:focus-visible {
-  filter: blur(0);
-}
-
-.cardFrame {
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  border: var(--border-default);
-  background: var(--surface-container-low);
-  display: block;
-}
-
-.cardImage {
-  display: block;
-  width: 100%;
-  height: 9rem;
-  object-fit: cover;
-}
-
-.cardLabel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0.5rem 0.25rem 0;
-}
-
-.cardTitle {
-  font-family: var(--font-headline);
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--on-surface);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cardDot {
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: var(--radius-full);
-  background: var(--tertiary);
-  border: var(--border-default);
-  flex-shrink: 0;
+  padding: var(--page-margin);
+  z-index: 1;
+  isolation: isolate;
 }
 
 .intro {
   position: relative;
   z-index: 20;
-  margin: auto;
   text-align: center;
-  width: fit-content;
   max-width: 100%;
+  padding-inline: 8px;
 }
 
 .heading {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 48px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--on-surface);
+  font-weight: 900;
+  font-size: var(--text-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  color: var(--color-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.18em;
+  row-gap: 0.04em;
 }
 
+.greeting {
+  display: inline-block;
+}
+
+/* Fixed footprint prevents layout shift during typeface cycling */
 .aryaWrap {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  min-width: 3.8em;
-  height: 1.15em;
+  min-width: 2.55em;
+  height: 1.08em;
 }
 
 .aryaWord {
-  color: var(--primary);
-  transition: opacity 200ms ease-out;
-  font-weight: 800;
   display: inline-block;
+  color: var(--color-burgundy);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition: opacity 160ms var(--ease-editorial);
 }
 
 .knowMe {
   display: inline-block;
+  margin-top: clamp(24px, 3vw, 36px);
   font-family: var(--font-label);
   font-weight: 600;
-  font-size: 20px;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: 0.01em;
+  color: var(--color-burgundy);
   text-decoration: underline;
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 8px;
-  color: var(--on-surface);
-  margin-top: 1.5rem;
-  transition: color var(--dur-state-change) var(--ease-state-change);
+  transition:
+    color var(--dur-state) var(--ease-editorial),
+    text-underline-offset var(--dur-state) var(--ease-editorial);
 }
 
 .knowMe:hover {
-  color: var(--primary);
+  color: var(--color-burgundy-deep);
+  text-underline-offset: 11px;
+}
+
+/* Floating editorial project previews */
+.scatterCard {
+  position: absolute;
+  width: 9.25rem;
+  z-index: 10;
+  background: var(--color-paper);
+  border: 1px solid var(--color-burgundy-rule);
+  border-radius: var(--radius-none);
+  padding: 8px 8px 10px;
+  display: block;
+  cursor: grab;
+  text-decoration: none;
+  filter: blur(2.5px);
+  opacity: 0.88;
+  will-change: transform;
+  touch-action: none;
+  transition:
+    filter 200ms var(--ease-editorial),
+    opacity 200ms var(--ease-editorial),
+    border-color 200ms var(--ease-editorial);
+}
+
+.scatterCard:hover,
+.scatterCard:focus-visible {
+  filter: blur(0);
+  opacity: 1;
+  border-color: var(--color-burgundy);
+  z-index: 25;
 }
 
 .isDragging {
   cursor: grabbing;
+  filter: blur(0);
+  opacity: 1;
+  border-color: var(--color-burgundy);
   z-index: 30;
 }
 
+.cardFrame {
+  display: block;
+  overflow: hidden;
+  background: var(--color-off-white);
+  border-radius: var(--radius-none);
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cardLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.cardTitle {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardIndex {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+/* Keep small phones uncluttered while preserving floating interactions */
+@media (max-width: 639px) {
+  .slot2,
+  .slot3 {
+    display: none;
+  }
+
+  .slot0 {
+    left: 5% !important;
+    top: 8% !important;
+  }
+
+  .slot1 {
+    left: auto !important;
+    right: 5%;
+    bottom: 8%;
+    top: auto !important;
+  }
+
+  .scatterCard {
+    width: 8.75rem;
+    filter: blur(1.5px);
+  }
+}
+
 @media (min-width: 768px) {
-  .heading {
-    font-size: 80px;
+  .scatterCard {
+    width: 12.5rem;
+  }
+
+  .cardTitle {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .scatterCard {
+    width: 14.5rem;
+    padding: 10px 10px 12px;
   }
 }
 

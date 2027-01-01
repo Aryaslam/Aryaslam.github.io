@@ -1,88 +1,64 @@
-"use client";
-
-import { useState } from "react";
 import styles from "./TechStack.module.css";
-import { skills } from "@/features/skills";
-import type { Skill } from "@/features/skills";
 
-interface TechStackSectionProps {
-  skills?: Skill[];
-}
+const CATEGORIES = [
+  {
+    key: "Core Skills",
+    label: "Core Skills",
+    names: ["HTML", "CSS", "JavaScript", "Node.js", "Python", "REST API", "Git", "GitHub"],
+  },
+  {
+    key: "Familiar",
+    label: "Familiar",
+    names: ["jQuery", "Tauri", "Supabase", "SQL", "Prompt Engineering", "AI Coding Agents"],
+  },
+  {
+    key: "Currently Exploring",
+    label: "Currently Exploring",
+    names: [
+      "TypeScript",
+      "React",
+      "Gemini API / LLM API Integration",
+      "Cloudflare Workers",
+      "Appwrite",
+    ],
+  },
+] as const;
 
-const TechStackSection: React.FC<TechStackSectionProps> = ({ skills: skillList = skills }) => {
-  const categories = ["Programming Languages", "Frameworks", "Tools"] as const;
-  const [focusIndex, setFocusIndex] = useState(0);
-
-  const rotateFocus = (dir: number) => {
-    setFocusIndex((prev) => (prev + dir + categories.length) % categories.length);
-  };
-
+export default function TechStackSection() {
   return (
-    <section className={styles.section}>
-      <div className={styles.container}>
-        <h2 className={styles.heading}>Tech Stack</h2>
+    <section id="tech-stack" aria-labelledby="tech-stack-heading" className={styles.section}>
+      <div className={styles.topBand} aria-hidden="true" />
 
-        <div className={styles.orbitContainer}>
-          {categories.map((category, i) => {
-            const sortedSkills = skillList
-              .filter((s) => s.category === category)
-              .sort((a, b) => a.displayOrder - b.displayOrder);
+      <div className={styles.canvas}>
+        <div className={styles.dotGrid} aria-hidden="true" />
 
-            const isFocused = i === focusIndex;
-            
-            // Calculate relative index for 3D positioning
-            // 0: current, 1: next, -1: prev
-            let relIndex = i - focusIndex;
-            if (relIndex > 1) relIndex -= categories.length;
-            if (relIndex < -1) relIndex += categories.length;
+        <div className={styles.container}>
+          <div className={styles.layout}>
+            <div className={styles.columns}>
+              {CATEGORIES.map(({ key, label, names }) => (
+                <div key={key} className={styles.category}>
+                  <h3 className={styles.categoryHeading}>{label}</h3>
+                  <ul className={styles.list}>
+                    {names.map((name) => (
+                      <li key={name} className={styles.listItem}>
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
 
-            const xOffset = relIndex * 240;
-            const zOffset = isFocused ? 50 : -100;
-            const scale = isFocused ? 1 : 0.8;
-            const opacity = isFocused ? 1 : 0.4;
-            const blur = isFocused ? 0 : 8;
-
-            return (
-              <div
-                key={category}
-                className={`${styles.category} ${isFocused ? styles.focused : ""}`}
-                style={{
-                  transform: `translateX(${xOffset}px) translateZ(${zOffset}px) scale(${scale})`,
-                  opacity: opacity,
-                  filter: `blur(${blur}px)`,
-                  zIndex: isFocused ? 10 : 1,
-                }}
-              >
-                <h3 className={styles.categoryHeading}>{category}</h3>
-                <ul className={styles.list}>
-                  {sortedSkills.map((skill) => (
-                    <li key={skill.id} className={styles.listItem}>
-                      {skill.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+            <div className={styles.anchorColumn}>
+              <h2 id="tech-stack-heading" className={styles.heading}>
+                skillset &amp;
+                <br />
+                tools.
+              </h2>
+            </div>
+          </div>
         </div>
-
-        <button
-          className={`${styles.navButton} ${styles.prev}`}
-          onClick={() => rotateFocus(-1)}
-          aria-label="Previous category"
-        >
-          ‹
-        </button>
-        <button
-          className={`${styles.navButton} ${styles.next}`}
-          onClick={() => rotateFocus(1)}
-          aria-label="Next category"
-        >
-          ›
-        </button>
       </div>
     </section>
   );
-};
-
-export default TechStackSection;
+}

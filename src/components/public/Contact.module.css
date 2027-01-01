@@ -1,111 +1,114 @@
 .section {
+  background: var(--color-burgundy);
+  color: var(--color-on-burgundy);
   padding-inline: var(--page-margin);
-  padding-block: 48px 64px;
-  border-top: var(--border-default);
-  background: var(--primary-tint);
+  padding-block: clamp(72px, 11vw, 148px) clamp(56px, 8vw, 96px);
 }
 
 .container {
-  max-width: 1152px;
+  max-width: var(--container-max);
   margin-inline: auto;
 }
 
-.card {
-  padding: 40px;
-  background: var(--surface-container-lowest);
-  border-radius: var(--radius-md);
-  border: var(--border-default);
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: end;
 }
 
-@media (min-width: 768px) {
-  .card {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 1fr) minmax(0, 4fr);
+    gap: 0;
   }
 }
 
 .textGroup {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 512px;
+  gap: clamp(20px, 2.5vw, 28px);
 }
 
 .heading {
-  font-family: var(--font-headline);
-  font-weight: 700;
-  font-size: 34px;
-  line-height: 42px;
-  color: var(--on-surface);
-  margin: 0 0 8px 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--color-on-burgundy);
 }
 
 .description {
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--on-surface-variant);
-  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--color-on-burgundy-muted);
+  max-width: 46ch;
 }
 
-.actions {
+.linksGroup {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 32px;
+  align-items: flex-start;
+  gap: clamp(24px, 3vw, 36px);
 }
 
-@media (min-width: 640px) {
-  .actions {
-    flex-direction: row;
-    align-items: center;
+@media (min-width: 900px) {
+  .linksGroup {
+    grid-column: 3;
+    padding-bottom: 6px;
   }
 }
 
-.emailButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  background: var(--primary);
-  color: var(--on-primary);
-  border-radius: var(--radius-default);
-  font-family: var(--font-label);
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--dur-state-change) var(--ease-state-change);
+.emailLink {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-on-burgundy);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  transition: opacity var(--dur-state) var(--ease-editorial);
 }
 
-.emailButton:hover {
-  background: var(--primary-container);
+.emailLink:hover {
+  opacity: 0.78;
 }
 
 .socials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
 }
 
 .socialLink {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 14px;
-  background: var(--surface-container-low);
-  border-radius: var(--radius-default);
-  font-family: var(--font-label);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--on-surface);
-  text-decoration: none;
-  transition: background-color var(--dur-state-change) var(--ease-state-change);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--color-on-burgundy-muted);
+  text-underline-offset: 4px;
+  transition: color var(--dur-state) var(--ease-editorial);
 }
 
 .socialLink:hover {
-  background: var(--secondary-container);
+  color: var(--color-on-burgundy);
+  text-decoration: underline;
+}
+
+.section :focus-visible {
+  outline-color: var(--color-on-burgundy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emailLink,
+  .socialLink {
+    transition: none !important;
+  }
 }

@@ -1,77 +1,69 @@
-/* Design tokens — Retro Tactile UI with subtle Neo-Brutalist influence */
+/* Design tokens — Unified Swiss-Editorial Navy, Orange & White System */
 :root {
-  /* Palette */
-  --deep-teal: #174f4b;
-  --muted-aqua: #65afa5;
-  --signal-red: #d94b45;
-  --white: #ffffff;
-  --near-black: #171717;
-  --cool-off-white: #e9f0ed;
-
-  --primary: var(--deep-teal);
-  --on-primary: var(--white);
-  --primary-container: #216963;
-  --on-primary-container: var(--white);
-  --primary-tint: #dceae6;
-  --secondary: var(--muted-aqua);
-  --on-secondary: var(--near-black);
-  --secondary-container: #d8ece9;
-  --on-secondary-container: var(--near-black);
-  --tertiary: var(--signal-red);
-  --on-tertiary: #111111;
-  --tertiary-container: #fadbd9;
-  --on-tertiary-container: #7a1c14;
-  --success: var(--deep-teal);
-  --on-success: var(--white);
-  --success-container: #d8ece9;
-  --on-success-container: var(--deep-teal);
-  --error: var(--signal-red);
-  --on-error: #111111;
-  --error-container: #fadbd9;
-  --on-error-container: #7a1c14;
-  --background: var(--cool-off-white);
-  --on-background: var(--near-black);
-  --surface: var(--cool-off-white);
-  --surface-container-lowest: var(--white);
-  --surface-container-low: #f3f7f5;
-  --surface-container: var(--cool-off-white);
-  --surface-container-high: #dce5e1;
-  --surface-container-highest: #cedad5;
-  --on-surface: var(--near-black);
-  --surface-variant: #d8ece9;
-  --on-surface-variant: #3a4745;
-  --outline: var(--deep-teal);
-  --outline-variant: rgba(23, 23, 23, 0.15);
-
-  /* Border radii */
-  --radius-sm: 4px;
-  --radius-default: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
-
-  /* Spacing */
+  /* Core Brand Palette */
+  --color-burgundy: #F16D34;
+  --color-burgundy-deep: #161E54;
+  --color-burgundy-tint: #BBE0EF;
+  --color-burgundy-rule: rgba(241, 109, 52, 0.25);
+  --color-accent-warm: #FF986A;
+  /* Neutrals */
+  --color-paper: #FFFFFF;
+  --color-off-white: #161E54;
+  --color-ink: #161E54;
+  --color-ink-muted: rgba(22, 30, 84, 0.72);
+  /* On-Burgundy Tokens */
+  --color-on-burgundy: #FFFFFF;
+  --color-on-burgundy-muted: #FF986A;
+  --color-on-burgundy-rule: rgba(187, 224, 239, 0.3);
+  /* Semantic Palette */
+  --color-error: #F16D34;
+  --color-error-tint: rgba(255, 152, 106, 0.18);
+  /* Semantic Surface & Role Aliases */
+  --primary: var(--color-burgundy);
+  --primary-deep: var(--color-burgundy-deep);
+  --primary-tint: var(--color-burgundy-tint);
+  --on-primary: var(--color-on-burgundy);
+  --background: var(--color-paper);
+  --on-background: var(--color-ink);
+  --surface: var(--color-paper);
+  --surface-alt: var(--color-off-white);
+  --surface-container-lowest: var(--color-paper);
+  --surface-container-low: var(--color-burgundy-tint);
+  --on-surface: var(--color-ink);
+  --on-surface-variant: var(--color-ink-muted);
+  --rule: var(--color-burgundy-rule);
+  --rule-strong: var(--color-burgundy);
+  --outline: var(--color-burgundy);
+  --outline-variant: var(--color-burgundy-rule);
+  /* Sharp Editorial Geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 0px;
+  --radius-default: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  /* Flat Elevation (no shadows) */
+  --shadow-none: none;
+  /* Borders & Rules */
+  --border-rule: 1px solid var(--color-burgundy-rule);
+  --border-rule-strong: 2px solid var(--color-burgundy);
+  --border-default: 1px solid var(--color-burgundy-rule);
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --reading-max: 720px;
+  --page-margin: clamp(20px, 5vw, 64px);
+  --section-pad-y: clamp(72px, 10vw, 136px);
+  --section-pad-y-compact: clamp(48px, 7vw, 88px);
+  --grid-gap: clamp(24px, 3vw, 48px);
   --gutter-xs: 4px;
   --gutter-sm: 8px;
   --gutter-md: 16px;
   --gutter-lg: 24px;
   --gutter-xl: 32px;
-  --section: 64px;
-  --page-margin: 24px;
-
-  /* Shadows */
-  --shadow-card: 4px 4px 0 var(--deep-teal);
-  --shadow-card-lg: 6px 6px 0 var(--deep-teal);
-  --shadow-btn-sm: 3px 3px 0 var(--deep-teal);
-
-  /* Borders */
-  --border-default: 2px solid var(--outline-variant);
-
-  /* Transitions */
-  --dur-state-change: 120ms;
-  --dur-surface-enter: 220ms;
-  --dur-surface-exit: 150ms;
-  --ease-state-change: ease-out;
-  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
-  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+  --gutter-2xl: 32px;
+  --gutter-3xl: 72px;
+  /* Motion */
+  --dur-state: 160ms;
+  --dur-surface: 240ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }

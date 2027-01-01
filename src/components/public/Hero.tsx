@@ -4,10 +4,9 @@ import { useEffect, useRef } from "react";
 import styles from "./Hero.module.css";
 import { projects } from "@/features/projects";
 
-// Port of the floating-card script from references/homepage-references.html.
-const GAP = 20; // space kept around the heading
-const LINK = 60; // height of the link hanging below the heading
-const EDGE = 12; // space kept inside the stage
+const GAP = 24;
+const LINK = 56;
+const EDGE = 16;
 const MAX_SPEED = 700;
 
 interface CardState {
@@ -53,12 +52,11 @@ function clamp(v: number, min: number, max: number) {
   return Math.min(Math.max(v, min), Math.max(min, max));
 }
 
-// Slot layout (TL, TR, BL, BR) mirroring the reference's desktop cards.
 const SLOTS = [
-  { baseX: 0.02, baseY: 0.12, rot: -3 },
-  { baseX: 0.78, baseY: 0.16, rot: 2.5 },
-  { baseX: 0.06, baseY: 0.62, rot: 2 },
-  { baseX: 0.74, baseY: 0.68, rot: -2.5 },
+  { baseX: 0.04, baseY: 0.14, rot: -2.5 },
+  { baseX: 0.76, baseY: 0.14, rot: 2 },
+  { baseX: 0.06, baseY: 0.64, rot: 1.8 },
+  { baseX: 0.74, baseY: 0.66, rot: -2 },
 ];
 
 export default function Hero() {
@@ -81,25 +79,27 @@ export default function Hero() {
     if (!word || motion.matches) return;
 
     const FONT_STYLES = [
-      { fontFamily: "var(--font-display)", fontWeight: "800", fontStyle: "normal" },
-      { fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: "400", fontStyle: "italic" },
-      { fontFamily: "var(--font-mono)", fontWeight: "600", fontStyle: "normal" },
+      { fontFamily: "var(--font-display)", fontWeight: "900", fontStyle: "normal", letterSpacing: "-0.04em" },
+      { fontFamily: "var(--font-serif-cycle)", fontWeight: "400", fontStyle: "italic", letterSpacing: "-0.01em" },
+      { fontFamily: "var(--font-mono)", fontWeight: "600", fontStyle: "normal", letterSpacing: "-0.05em" },
     ];
     let idx = 0;
     const interval = window.setInterval(() => {
       idx = (idx + 1) % FONT_STYLES.length;
-      word.style.opacity = "0.85";
+      word.style.opacity = "0";
       window.setTimeout(() => {
-        word.style.fontFamily = FONT_STYLES[idx].fontFamily;
-        word.style.fontWeight = FONT_STYLES[idx].fontWeight;
-        word.style.fontStyle = FONT_STYLES[idx].fontStyle;
+        const next = FONT_STYLES[idx];
+        word.style.fontFamily = next.fontFamily;
+        word.style.fontWeight = next.fontWeight;
+        word.style.fontStyle = next.fontStyle;
+        word.style.letterSpacing = next.letterSpacing;
         word.style.opacity = "1";
-      }, 120);
-    }, 2200);
+      }, 150);
+    }, 2400);
     return () => window.clearInterval(interval);
   }, []);
 
-  // Floating cards: measure, drag, throw, and the animation loop.
+  // Floating cards: measure, drag, throw, momentum, and damping loop.
   useEffect(() => {
     const stage = stageRef.current;
     const intro = introRef.current;
@@ -117,7 +117,7 @@ export default function Hero() {
       vy: 0,
       t: i * 7,
       ax: 5 + i,
-      ay: 9 - i,
+      ay: 8 - i,
       fx: 0.31 + i * 0.07,
       fy: 0.47 - i * 0.05,
       left: 0,
@@ -142,13 +142,11 @@ export default function Hero() {
       );
     };
 
-    // Move in small steps, one axis at a time, so cards slide around the heading.
     const move = (c: CardState, dx: number, dy: number) => {
       const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 16));
       const sx = dx / steps;
       const sy = dy / steps;
       for (let i = 0; i < steps; i++) {
-        // A card already overlapping (tiny screens) stays free to move out.
         const inside = hitsZone(c, c.x, c.y);
 
         let nx = clamp(c.x + sx, EDGE - c.left, stageWidthRef.current - EDGE - c.w - c.left);
@@ -195,7 +193,6 @@ export default function Hero() {
           const zone = zoneRef.current!;
           const above = c.top + c.h / 2 < (zone.top + zone.bottom) / 2;
           const y = (above ? zone.top - c.h : zone.bottom) - c.top;
-          // Never push a card off the hero.
           c.y = clamp(y, EDGE - c.top, stage.clientHeight - EDGE - c.h - c.top);
         }
       });
@@ -262,7 +259,6 @@ export default function Hero() {
       el.addEventListener("pointerup", release);
       el.addEventListener("pointercancel", release);
 
-      // A drag must not count as a link click.
       const onClick = (e: MouseEvent) => {
         if (c.moved && e.detail !== 0) e.preventDefault();
       };
@@ -328,13 +324,15 @@ export default function Hero() {
 
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
+      <div className={styles.topBand} aria-hidden="true" />
       <div className={styles.dotGrid} aria-hidden="true" />
+
       <div ref={stageRef} className={styles.stage}>
         {visibleProjects.map((p, i) => (
           <a
             key={p.id}
             href="#projects"
-            className={styles.scatterCard}
+            className={`${styles.scatterCard} ${styles[`slot${i}`]}`}
             style={{ left: `${SLOTS[i].baseX * 100}%`, top: `${SLOTS[i].baseY * 100}%` }}
             data-rot={SLOTS[i].rot}
             aria-label={`${p.title} — view project`}
@@ -349,17 +347,17 @@ export default function Hero() {
             </span>
             <span className={styles.cardLabel}>
               <span className={styles.cardTitle}>{p.title}</span>
-              <span className={styles.cardDot} aria-hidden="true" />
+              <span className={styles.cardIndex}>0{i + 1}</span>
             </span>
           </a>
         ))}
 
         <div ref={introRef} className={styles.intro}>
           <h1 id="hero-heading" className={styles.heading}>
-            Hi, I&apos;m{" "}
+            <span className={styles.greeting}>Hi, I&apos;m </span>
             <span className={styles.aryaWrap}>
               <span ref={wordRef} id="arya-word" className={styles.aryaWord}>
-                Arya
+                Aryasatya
               </span>
             </span>
           </h1>

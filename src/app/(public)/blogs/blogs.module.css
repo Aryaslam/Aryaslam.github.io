@@ -1,0 +1,212 @@
+.page {
+  background: var(--color-off-white);
+  padding-inline: var(--page-margin);
+  padding-block: clamp(56px, 8vw, 108px) clamp(80px, 10vw, 140px);
+  min-height: 70vh;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: end;
+  padding-bottom: clamp(32px, 4vw, 56px);
+  border-bottom: 2px solid var(--color-burgundy);
+}
+
+@media (min-width: 820px) {
+  .masthead {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+  }
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.25rem, 8vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-burgundy);
+}
+
+.mastheadMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 820px) {
+  .mastheadMeta {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  max-width: 42ch;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding-block: clamp(32px, 4vw, 48px);
+  border-bottom: var(--border-rule);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 160px minmax(0, 1fr) 260px;
+    gap: clamp(24px, 4vw, 56px);
+  }
+}
+
+.dateCol {
+  padding-top: 4px;
+}
+
+.date {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.bodyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.titleLink {
+  color: inherit;
+  transition: color var(--dur-state) var(--ease-editorial);
+}
+
+.titleLink:hover {
+  color: var(--color-burgundy);
+}
+
+.excerpt {
+  font-family: var(--font-body);
+  font-size: var(--text-prose);
+  line-height: 1.58;
+  color: var(--color-ink-muted);
+  max-width: 58ch;
+}
+
+.readLink {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--dur-state) var(--ease-editorial);
+}
+
+.readLink:hover {
+  color: var(--color-burgundy-deep);
+}
+
+.thumbnailLink {
+  display: block;
+  overflow: hidden;
+  border: var(--border-rule);
+  border-radius: var(--radius-none);
+  background: var(--color-paper);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-none);
+  transition: transform 360ms var(--ease-editorial);
+}
+
+.thumbnailLink:hover .image {
+  transform: scale(1.03);
+}
+
+.emptyState {
+  padding-block: clamp(64px, 10vw, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.emptyText {
+  font-family: var(--font-body);
+  font-size: var(--text-prose);
+  color: var(--color-ink-muted);
+}
+
+.returnLink {
+  margin-top: 8px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleLink,
+  .readLink,
+  .image {
+    transition: none !important;
+  }
+}
